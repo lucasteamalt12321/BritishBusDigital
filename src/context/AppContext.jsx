@@ -20,86 +20,6 @@ const defaultState = {
       createdAt: '2026-02-03',
     },
   ],
-  teacherStudents: [
-    {
-      id: 's1',
-      name: 'Анна Петрова',
-      group: 'Mini-group A (пн/ср 18:30)',
-      groupPrice: '5 500 ₽ / месяц',
-      paid: true,
-    },
-    {
-      id: 's2',
-      name: 'Дмитрий Волков',
-      group: 'Mini-group A (пн/ср 18:30)',
-      groupPrice: '5 500 ₽ / месяц',
-      paid: false,
-    },
-    {
-      id: 's3',
-      name: 'Екатерина Лебедева',
-      group: 'Индивидуально (офлайн, вт 17:00)',
-      groupPrice: '2 000 ₽ / занятие',
-      paid: true,
-    },
-    {
-      id: 's4',
-      name: 'Сергей Морозов',
-      group: 'Индивидуально (Zoom, чт 19:00)',
-      groupPrice: '2 000 ₽ / занятие',
-      paid: false,
-    },
-  ],
-  todaySchedule: [
-    {
-      id: 't1',
-      time: '10:00',
-      title: 'Mini-group B',
-      note: 'Unit 7 — Speaking practice',
-      attended: null,
-    },
-    {
-      id: 't2',
-      time: '15:30',
-      title: 'Индивидуально: Екатерина Л.',
-      note: 'Grammar: Present Perfect',
-      attended: null,
-    },
-    {
-      id: 't3',
-      time: '18:30',
-      title: 'Mini-group A',
-      note: 'Unit 6 — Review + games',
-      attended: null,
-    },
-    {
-      id: 't4',
-      time: '19:30',
-      title: 'Индивидуально (Zoom): Сергей М.',
-      note: 'Conversation club prep',
-      attended: null,
-    },
-  ],
-  student: {
-    name: 'Анна',
-    nextLesson: {
-      date: 'Понедельник, 10 февраля',
-      time: '18:30',
-      format: 'Mini-group A (офлайн)',
-      zoomUrl: 'https://zoom.us/j/123456789',
-    },
-    homework: [
-      { id: 'h1', text: 'Unit 6 — Vocabulary (слова, с. 41)', done: true },
-      { id: 'h2', text: 'Reading — стр. 42', done: false },
-      { id: 'h3', text: 'Workbook — упр. 3–4, с. 28', done: false },
-    ],
-    progressPercent: 68,
-    weekSchedule: [
-      { day: 'Пн, 10 фев', time: '18:30', title: 'Mini-group A' },
-      { day: 'Ср, 12 фев', time: '18:30', title: 'Mini-group A' },
-      { day: 'Пт, 14 фев', time: '17:00', title: 'Speaking club (по желанию)' },
-    ],
-  },
 }
 
 function loadState() {
@@ -107,7 +27,9 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return defaultState
     const parsed = JSON.parse(raw)
-    return { ...defaultState, ...parsed }
+    return {
+      bookings: Array.isArray(parsed.bookings) ? parsed.bookings : defaultState.bookings,
+    }
   } catch {
     return defaultState
   }
@@ -138,45 +60,12 @@ export function AppProvider({ children }) {
     }))
   }
 
-  const toggleStudentPaid = (id) => {
-    setState((prev) => ({
-      ...prev,
-      teacherStudents: prev.teacherStudents.map((s) =>
-        s.id === id ? { ...s, paid: !s.paid } : s
-      ),
-    }))
-  }
-
-  const setTodayAttendance = (id, attended) => {
-    setState((prev) => ({
-      ...prev,
-      todaySchedule: prev.todaySchedule.map((item) =>
-        item.id === id ? { ...item, attended } : item
-      ),
-    }))
-  }
-
-  const toggleHomework = (id) => {
-    setState((prev) => ({
-      ...prev,
-      student: {
-        ...prev.student,
-        homework: prev.student.homework.map((h) =>
-          h.id === id ? { ...h, done: !h.done } : h
-        ),
-      },
-    }))
-  }
-
   const value = useMemo(
     () => ({
-      ...state,
+      bookings: state.bookings,
       addBooking,
-      toggleStudentPaid,
-      setTodayAttendance,
-      toggleHomework,
     }),
-    [state]
+    [state.bookings]
   )
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>

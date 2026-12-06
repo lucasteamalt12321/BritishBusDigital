@@ -1,7 +1,6 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './components/Layout'
 import HomePage from './pages/HomePage'
-import StudentPage from './pages/StudentPage'
 import TeacherPage from './pages/TeacherPage'
 
 function App() {
@@ -9,9 +8,9 @@ function App() {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="student" element={<StudentPage />} />
         <Route path="teacher" element={<TeacherPage />} />
       </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }

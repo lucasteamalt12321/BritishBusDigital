@@ -30,11 +30,8 @@ export default function Navbar() {
             <NavLink to="/" className={navLinkClass} end>
               Сайт
             </NavLink>
-            <NavLink to="/student" className={navLinkClass}>
-              Демо: Кабинет ученика
-            </NavLink>
             <NavLink to="/teacher" className={navLinkClass}>
-              Демо: Панель преподавателя
+              Панель (Юлия Морозова)
             </NavLink>
           </nav>
 
@@ -54,11 +51,8 @@ export default function Navbar() {
               <NavLink to="/" className={navLinkClass} end onClick={() => setOpen(false)}>
                 Сайт
               </NavLink>
-              <NavLink to="/student" className={navLinkClass} onClick={() => setOpen(false)}>
-                Демо: Кабинет ученика
-              </NavLink>
               <NavLink to="/teacher" className={navLinkClass} onClick={() => setOpen(false)}>
-                Демо: Панель преподавателя
+                Панель (Юлия Морозова)
               </NavLink>
             </div>
           </div>
