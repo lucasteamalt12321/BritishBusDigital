@@ -22,7 +22,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# build output copied/left in root by mistake
-index.html
-assets/
